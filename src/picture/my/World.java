@@ -1,6 +1,9 @@
 package picture.my;
 
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.List;
 
 public class World {
     private int width;
@@ -13,14 +16,35 @@ public class World {
     public int getHeight() {
         return height;
     }
+    private List<Cloud> clouds = new ArrayList<>();
+    private static final Random rnd = new Random();
+    private void generateClouds(int n, int left,
+                                int top, int right,
+                                int bottom){
+        double dx = (right - left) / (n + 1.0);
+        for (int i = 0; i < n; i++){
+            double x = left + dx * (i + 1);
+            x+= (rnd.nextDouble() * 2 - 1) * dx/4;
+            double y = top + rnd.nextDouble() * (bottom - top);
+            int horSize = (int)(dx / 3);
+            int verSize = horSize / 3;
+            clouds.add(new Cloud(x, y, horSize, verSize));
+        }
+    }
+
 
     public World(int width, int height){
         this.width = width;
         this.height = height;
+        generateClouds(3, 0, 30, width, 200);
     }
     private sky sky = new sky();
 
+
     public void draw(Graphics2D g){
         sky.draw(g, width);
+        for (Cloud cloud : clouds) {
+            cloud.draw(g);
+        }
     }
 }
