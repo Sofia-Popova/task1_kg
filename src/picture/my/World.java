@@ -16,6 +16,9 @@ public class World {
     public int getHeight() {
         return height;
     }
+    private Mountain mountain1;
+    private Mountain mountain2;
+    private Mountain mountain3;
     private Bird bird1;
     private Bird bird2;
     private Bird bird3;
@@ -44,6 +47,9 @@ public class World {
         bird1 = new Bird(440, 145, 20);
         bird2 = new Bird(500, 130, 30);
         bird3 = new Bird(550, 160, 14);
+        mountain1 = new Mountain(350, 240, 150, 100);
+        mountain2 = new Mountain(200, 200, 300, 140);
+        mountain3 = new Mountain(20, 150, 300, 190);
     }
     private sky sky = new sky();
 
@@ -56,5 +62,8 @@ public class World {
         bird1.draw(g);
         bird2.draw(g);
         bird3.draw(g);
+        mountain1.draw(g);
+        mountain2.draw(g);
+        mountain3.draw(g);
     }
 }
