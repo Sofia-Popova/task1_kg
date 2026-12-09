@@ -16,6 +16,9 @@ public class World {
     public int getHeight() {
         return height;
     }
+    private Bird bird1;
+    private Bird bird2;
+    private Bird bird3;
     private List<Cloud> clouds = new ArrayList<>();
     private static final Random rnd = new Random();
     private void generateClouds(int n, int left,
@@ -37,6 +40,10 @@ public class World {
         this.width = width;
         this.height = height;
         generateClouds(3, 0, 30, width, 200);
+
+        bird1 = new Bird(440, 145, 20);
+        bird2 = new Bird(500, 130, 30);
+        bird3 = new Bird(550, 160, 14);
     }
     private sky sky = new sky();
 
@@ -46,5 +53,8 @@ public class World {
         for (Cloud cloud : clouds) {
             cloud.draw(g);
         }
+        bird1.draw(g);
+        bird2.draw(g);
+        bird3.draw(g);
     }
 }
