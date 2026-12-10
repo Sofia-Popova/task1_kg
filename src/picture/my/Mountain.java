@@ -12,6 +12,8 @@ public class Mountain {
     private double height;
     private Color lightColor;
     private Color darkColor;
+    private Color snowLight;
+    private Color snowDark;
 
     public Mountain(double x, double y,
                     double width, double height) {
@@ -23,6 +25,8 @@ public class Mountain {
 
         this.lightColor = new Color(87, 105, 142);
         this.darkColor = new Color(69, 79, 99);
+        this.snowLight = new Color(235, 231, 211);
+        this.snowDark = new Color(180, 195, 205);
     }
 
     public void draw(Graphics2D g) {
@@ -46,5 +50,29 @@ public class Mountain {
 
         g.setColor(lightColor);
         g.fillPolygon(darkSide);
+
+        // Левая часть снежной вершины
+        Polygon snowLeft = new Polygon();
+
+        snowLeft.addPoint((int)x, (int)y);
+        snowLeft.addPoint((int)(x - width * 0.21), (int)(y + height * 0.42));
+        snowLeft.addPoint((int)(x - width * 0.12), (int)(y + height * 0.34));
+        snowLeft.addPoint((int)(x - width * 0.08), (int)(y + height * 0.42));
+        snowLeft.addPoint((int)x, (int)(y + height * 0.28));
+
+        g.setColor(snowLight);
+        g.fillPolygon(snowLeft);
+
+        // Правая часть снежной вершины
+        Polygon snowRight = new Polygon();
+
+        snowRight.addPoint((int)x, (int)y);
+        snowRight.addPoint((int)(x + width * 0.21), (int)(y + height * 0.42));
+        snowRight.addPoint((int)(x + width * 0.12), (int)(y + height * 0.34));
+        snowRight.addPoint((int)(x + width * 0.08), (int)(y + height * 0.42));
+        snowRight.addPoint((int)x, (int)(y + height * 0.28));
+
+        g.setColor(snowDark);
+        g.fillPolygon(snowRight);
     }
 }

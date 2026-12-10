@@ -19,6 +19,9 @@ public class World {
     private Mountain mountain1;
     private Mountain mountain2;
     private Mountain mountain3;
+    private Sea sea;
+    private Sun sun;
+    private boat boat;
     private Bird bird1;
     private Bird bird2;
     private Bird bird3;
@@ -47,23 +50,31 @@ public class World {
         bird1 = new Bird(440, 145, 20);
         bird2 = new Bird(500, 130, 30);
         bird3 = new Bird(550, 160, 14);
-        mountain1 = new Mountain(350, 240, 150, 100);
-        mountain2 = new Mountain(200, 200, 300, 140);
-        mountain3 = new Mountain(20, 150, 300, 190);
+        mountain1 = new Mountain(350, 220, 150, 100);
+        mountain2 = new Mountain(200, 180, 300, 140);
+        mountain3 = new Mountain(20, 130, 300, 190);
+        sea = new Sea(width, height, 350);
+        sun = new Sun();
+        boat = new boat(100, 400, 1.3);
+
     }
     private sky sky = new sky();
 
 
     public void draw(Graphics2D g){
         sky.draw(g, width);
+        sun.draw(g);
         for (Cloud cloud : clouds) {
             cloud.draw(g);
         }
         bird1.draw(g);
         bird2.draw(g);
         bird3.draw(g);
+        sea.drawHorizon(g);
         mountain1.draw(g);
         mountain2.draw(g);
         mountain3.draw(g);
+        sea.draw(g);
+        boat.draw(g);
     }
 }
