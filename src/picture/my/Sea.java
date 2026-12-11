@@ -2,13 +2,15 @@ package picture.my;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.BasicStroke;
 import java.awt.geom.Path2D;
 
-public class Sea {
+public class Sea implements Drawable {
 
     private int width;
     private int height;
     private int y;
+
     private Color seaColor1;
     private Color seaColor2;
     private Color seaColor3;
@@ -24,12 +26,21 @@ public class Sea {
         this.seaColor3 = new Color(90, 170, 204);
         this.seaColor4 = new Color(43, 86, 147);
     }
-    public void drawHorizon(Graphics2D g) {
-        g.setColor(seaColor1);
-        g.fillRect(0, y - 43, width, height - y + 43);
+
+    public void drawHorizon(Graphics2D g, ScreenConverter sc) {
+
+        Graphics2D g2 = createGraphics(g, sc);
+
+        g2.setColor(seaColor1);
+        g2.fillRect(0, y - 43, width, height - y + 43);
+
+        g2.dispose();
     }
 
-    public void draw(Graphics2D g) {
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
+
+        Graphics2D g2 = createGraphics(g, sc);
 
         Path2D.Double wave1 = new Path2D.Double();
 
@@ -44,8 +55,8 @@ public class Sea {
         wave1.lineTo(0, height);
         wave1.closePath();
 
-        g.setColor(seaColor1);
-        g.fill(wave1);
+        g2.setColor(seaColor1);
+        g2.fill(wave1);
 
         Path2D.Double wave2 = new Path2D.Double();
 
@@ -55,20 +66,19 @@ public class Sea {
             double waveY = y + 20 + 10 * Math.sin(x * 0.012 + 1);
             wave2.lineTo(x, waveY);
         }
+
         wave2.lineTo(width, height);
         wave2.lineTo(0, height);
         wave2.closePath();
 
-        g.setColor(seaColor2);
-        g.fill(wave2);
-        // Белая пена на втором изгибе второй волны
+        g2.setColor(seaColor2);
+        g2.fill(wave2);
+
         Path2D.Double foam = new Path2D.Double();
 
         foam.moveTo(170, y + 23);
         foam.curveTo(210, y, 245, y - 3, 280, y + 7);
         foam.curveTo(315, y - 7, 350, y, 385, y + 13);
-
-// Плавный спуск с правого бугорка
         foam.curveTo(415, y + 14, 445, y + 18, 470, y + 23);
         foam.curveTo(480, y + 24, 490, y + 24, 500, y + 24);
 
@@ -78,8 +88,8 @@ public class Sea {
 
         foam.closePath();
 
-        g.setColor(Color.WHITE);
-        g.fill(foam);
+        g2.setColor(Color.WHITE);
+        g2.fill(foam);
 
         Path2D.Double wave3 = new Path2D.Double();
 
@@ -94,8 +104,8 @@ public class Sea {
         wave3.lineTo(0, height);
         wave3.closePath();
 
-        g.setColor(seaColor3);
-        g.fill(wave3);
+        g2.setColor(seaColor3);
+        g2.fill(wave3);
 
         Path2D.Double wave4 = new Path2D.Double();
 
@@ -110,8 +120,8 @@ public class Sea {
         wave4.lineTo(0, height);
         wave4.closePath();
 
-        g.setColor(seaColor4);
-        g.fill(wave4);
+        g2.setColor(seaColor4);
+        g2.fill(wave4);
 
         Path2D.Double wave3Border = new Path2D.Double();
 
@@ -122,9 +132,24 @@ public class Sea {
             wave3Border.lineTo(x, waveY);
         }
 
-        g.setColor(Color.WHITE);
-        g.setStroke(new java.awt.BasicStroke(2.0f));
-        g.draw(wave3Border);
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(2.0f));
+        g2.draw(wave3Border);
+
+        g2.dispose();
+    }
+
+    private Graphics2D createGraphics(Graphics2D g, ScreenConverter sc) {
+
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        double screenScale = sc.d(1000000) / 1000000.0;
+
+        g2.translate(sc.x(0), sc.y(0));
+        g2.scale(screenScale, screenScale);
+
+        g2.scale(width / 800.0, height / 600.0);
+
+        return g2;
     }
 }
-

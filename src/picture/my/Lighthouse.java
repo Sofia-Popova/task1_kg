@@ -1,4 +1,3 @@
-
 package picture.my;
 
 import java.awt.Color;
@@ -6,13 +5,14 @@ import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 
-public class Lighthouse {
+public class Lighthouse implements Updatable, Drawable {
 
     private int width;
     private int height;
     private int x;
     private int y;
     private double scale;
+    private double time = 0;
 
     private Color dark = new Color(20, 39, 57);
     private Color red = new Color(190, 43, 52);
@@ -28,17 +28,24 @@ public class Lighthouse {
         this.scale = scale;
     }
 
-    public void draw(Graphics2D g) {
+    @Override
+    public void update(double dt) {
+        time += dt;
+    }
+
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
 
         Graphics2D g2 = (Graphics2D) g.create();
 
-        g2.scale(width / 800.0, height / 600.0);
+        double screenScale = sc.d(1000000) / 1000000.0;
 
-        g2.translate(x, y);
-        g2.translate(620, 325);
-        g2.scale(scale, scale);
+        g2.translate(sc.x(x), sc.y(y));
+        g2.translate(sc.d(620), sc.d(325));
+        g2.scale(screenScale * scale, screenScale * scale);
         g2.translate(-620, -325);
 
+        drawBeam(g2);
         drawBase(g2);
         drawTower(g2);
         drawWindows(g2);
@@ -47,6 +54,39 @@ public class Lighthouse {
         drawDoor(g2);
 
         g2.dispose();
+    }
+
+    private void drawBeam(Graphics2D g) {
+
+        double angle = (time * 0.8) % (Math.PI * 2);
+
+        if (angle < 0.35 || angle > 2.79) {
+            return;
+        }
+
+        double centerX = 620;
+        double centerY = 95;
+        double length = 1400;
+        double beamWidth = 300;
+
+        double endX = centerX + Math.cos(angle) * length;
+        double endY = centerY + Math.sin(angle) * length;
+
+        Path2D.Double beam = new Path2D.Double();
+
+        beam.moveTo(centerX, centerY);
+        beam.lineTo(
+                endX - Math.sin(angle) * beamWidth,
+                endY + Math.cos(angle) * beamWidth
+        );
+        beam.lineTo(
+                endX + Math.sin(angle) * beamWidth,
+                endY - Math.cos(angle) * beamWidth
+        );
+        beam.closePath();
+
+        g.setColor(new Color(255, 235, 180, 18));
+        g.fill(beam);
     }
 
     private void drawBase(Graphics2D g) {
@@ -125,20 +165,20 @@ public class Lighthouse {
 
         int[] positions = {178, 215, 250};
 
-        for (int y : positions) {
+        for (int windowY : positions) {
 
-            int x = 611;
+            int windowX = 611;
 
             RoundRectangle2D.Double frame =
                     new RoundRectangle2D.Double(
-                            x, y, 12, 19, 8, 8);
+                            windowX, windowY, 12, 19, 8, 8);
 
             g.setColor(dark);
             g.fill(frame);
 
             RoundRectangle2D.Double window =
                     new RoundRectangle2D.Double(
-                            x + 3, y + 3, 6, 13, 5, 5);
+                            windowX + 3, windowY + 3, 6, 13, 5, 5);
 
             g.setColor(yellow);
             g.fill(window);
@@ -155,16 +195,16 @@ public class Lighthouse {
 
         for (int i = 0; i < 3; i++) {
 
-            int x = 590 + i * 22;
+            int windowX = 590 + i * 22;
 
             g.setColor(yellow);
-            g.fillRect(x, 77, 18, 38);
+            g.fillRect(windowX, 77, 18, 38);
 
             g.setColor(yellowLight);
-            g.fillRect(x + 3, 80, 5, 32);
+            g.fillRect(windowX + 3, 80, 5, 32);
 
             g.setColor(dark);
-            g.drawRect(x, 77, 18, 38);
+            g.drawRect(windowX, 77, 18, 38);
         }
 
         g.fillRect(580, 116, 80, 5);
@@ -195,7 +235,6 @@ public class Lighthouse {
         g.fill(roof);
 
         g.fillOval(613, 23, 14, 14);
-
         g.fillRect(617, 35, 6, 6);
     }
 

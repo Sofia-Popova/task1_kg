@@ -1,30 +1,41 @@
-
 package picture.my;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
 
-public class boat {
+public class boat implements Updatable, Drawable {
 
     private double x;
     private double y;
     private double scale;
+    private double time;
 
     public boat(double x, double y, double scale) {
         this.x = x;
         this.y = y;
         this.scale = scale;
+        this.time = 0;
     }
 
-    public void draw(Graphics2D g) {
+    @Override
+    public void update(double dt) {
+        time += dt;
+    }
+
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
 
         Graphics2D g2 = (Graphics2D) g.create();
 
-        g2.translate(x, y);
-        g2.scale(scale, scale);
+        double verticalMovement = Math.sin(time * 2.5) * 5;
+        double rotation = Math.sin(time * 2.5) * 0.06;
+        double screenScale = sc.d(1000000) / 1000000.0;
 
-        // Корпус лодки
+        g2.translate(sc.x(x), sc.y(y + verticalMovement));
+        g2.rotate(-rotation);
+        g2.scale(screenScale * scale, screenScale * scale);
+
         Polygon body = new Polygon();
         body.addPoint(-35, 0);
         body.addPoint(35, 0);
@@ -64,4 +75,3 @@ public class boat {
         g2.dispose();
     }
 }
-

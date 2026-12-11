@@ -4,7 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.RoundRectangle2D;
 
-public class SunReflection {
+public class SunReflection implements Drawable {
 
     private int width;
     private int height;
@@ -24,9 +24,15 @@ public class SunReflection {
         this.scale = scale;
     }
 
-    public void draw(Graphics2D g) {
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
 
         Graphics2D g2 = (Graphics2D) g.create();
+
+        double screenScale = sc.d(1000000) / 1000000.0;
+
+        g2.translate(sc.x(0), sc.y(0));
+        g2.scale(screenScale, screenScale);
 
         g2.scale(width / 800.0, height / 600.0);
         g2.translate(x, y);

@@ -3,7 +3,8 @@ package picture.my;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-public class Sun {
+public class Sun implements Drawable {
+
     private int x;
     private int y;
     private int size;
@@ -14,8 +15,16 @@ public class Sun {
         this.size = size;
     }
 
-    public void draw(Graphics2D g) {
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
+
         g.setColor(new Color(246, 164, 72));
-        g.fillOval(x, y, size, size);
+
+        g.fillOval(
+                sc.x(x),
+                sc.y(y),
+                sc.d(size),
+                sc.d(size)
+        );
     }
 }

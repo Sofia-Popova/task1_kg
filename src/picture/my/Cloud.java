@@ -3,7 +3,7 @@ package picture.my;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-public class Cloud implements Updatable {
+public class Cloud implements Updatable, Drawable {
 
     private double x;
     private double y;
@@ -13,7 +13,6 @@ public class Cloud implements Updatable {
     private double speed;
 
     public Cloud(double x, double y, int horSize, int vertSize) {
-
         this.x = x;
         this.y = y;
         this.horSize = horSize;
@@ -27,11 +26,43 @@ public class Cloud implements Updatable {
         x -= speed * dt;
     }
 
-    public void draw(Graphics2D g) {
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
+        SizeInfo first = SizeInfo.bySize(
+                x - horSize / 2.0,
+                y - vertSize,
+                horSize,
+                vertSize
+        );
+
+        SizeInfo second = SizeInfo.bySize(
+                x - horSize * 5.0 / 6,
+                y - vertSize / 2.0,
+                horSize,
+                vertSize
+        );
+
+        SizeInfo third = SizeInfo.bySize(
+                x - horSize / 6.0,
+                y - vertSize / 2.0,
+                horSize,
+                vertSize
+        );
+
         g.setColor(c);
-        g.fillOval((int)(x - horSize / 2), (int)(y - vertSize), horSize, vertSize);
-        g.fillOval((int)(x - horSize * 5 / 6), (int)(y - vertSize / 2), horSize, vertSize);
-        g.fillOval((int)(x - horSize / 6), (int)(y - vertSize / 2), horSize, vertSize);
+
+        drawOval(g, sc, first);
+        drawOval(g, sc, second);
+        drawOval(g, sc, third);
+    }
+
+    private void drawOval(Graphics2D g, ScreenConverter sc, SizeInfo s) {
+        g.fillOval(
+                sc.x(s.left()),
+                sc.y(s.top()),
+                sc.d(s.width()),
+                sc.d(s.height())
+        );
     }
 
     public boolean isOutsideLeft() {

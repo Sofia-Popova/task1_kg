@@ -1,9 +1,10 @@
-
 package picture.my;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.GradientPaint;
 
-public class sky {
+public class sky implements Drawable {
 
     private int height;
     private Color topColor;
@@ -15,14 +16,24 @@ public class sky {
         this.bottomColor = bottomColor;
     }
 
-    public void draw(Graphics2D g, int width) {
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
+
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        double screenScale = sc.d(1000000) / 1000000.0;
+
+        g2.translate(sc.x(0), sc.y(0));
+        g2.scale(screenScale, screenScale);
 
         GradientPaint gr = new GradientPaint(
                 0, 0, topColor,
                 0, 340, bottomColor
         );
 
-        g.setPaint(gr);
-        g.fillRect(0, 0, width, height);
+        g2.setPaint(gr);
+        g2.fillRect(0, 0, 800, height);
+
+        g2.dispose();
     }
 }

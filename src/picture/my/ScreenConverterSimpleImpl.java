@@ -1,4 +1,3 @@
-
 package picture.my;
 
 public class ScreenConverterSimpleImpl implements ScreenConverter {

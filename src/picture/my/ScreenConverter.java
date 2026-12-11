@@ -1,4 +1,3 @@
-
 package picture.my;
 
 public interface ScreenConverter {

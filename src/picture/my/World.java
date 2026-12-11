@@ -1,4 +1,3 @@
-
 package picture.my;
 
 import java.awt.Graphics2D;
@@ -7,7 +6,7 @@ import java.util.Random;
 import java.util.List;
 import java.awt.Color;
 
-public class World implements Updatable {
+public class World implements Updatable, Drawable {
 
     private int width;
     private int height;
@@ -41,6 +40,7 @@ public class World implements Updatable {
     private void generateClouds(int n, int left,
                                 int top, int right,
                                 int bottom) {
+
         double dx = (right - left) / (n + 1.0);
 
         for (int i = 0; i < n; i++) {
@@ -85,6 +85,9 @@ public class World implements Updatable {
 
     @Override
     public void update(double dt) {
+        boat.update(dt);
+        lighthouse.update(dt);
+
         List<Cloud> toRemove = new ArrayList<>();
 
         for (Cloud cloud : clouds) {
@@ -102,28 +105,32 @@ public class World implements Updatable {
         }
     }
 
-    public void draw(Graphics2D g) {
-        sky.draw(g, width);
-        sun.draw(g);
+    @Override
+    public void draw(Graphics2D g, ScreenConverter sc) {
+
+        sky.draw(g, sc);
+        sun.draw(g, sc);
 
         for (Cloud cloud : clouds) {
-            cloud.draw(g);
+            cloud.draw(g, sc);
         }
 
-        bird1.draw(g);
-        bird2.draw(g);
-        bird3.draw(g);
+        bird1.draw(g, sc);
+        bird2.draw(g, sc);
+        bird3.draw(g, sc);
 
-        sea.drawHorizon(g);
-        mountain1.draw(g);
-        mountain2.draw(g);
-        mountain3.draw(g);
-        sea.draw(g);
-        sunReflection.draw(g);
-        rocksThird.draw(g);
-        lighthouse.draw(g);
-        boat.draw(g);
-        rocksFirst.draw(g);
-        rocksSecond.draw(g);
+        sea.drawHorizon(g, sc);
+
+        mountain1.draw(g, sc);
+        mountain2.draw(g, sc);
+        mountain3.draw(g, sc);
+
+        sea.draw(g, sc);
+        sunReflection.draw(g, sc);
+        rocksThird.draw(g, sc);
+        lighthouse.draw(g, sc);
+        boat.draw(g, sc);
+        rocksFirst.draw(g, sc);
+        rocksSecond.draw(g, sc);
     }
 }

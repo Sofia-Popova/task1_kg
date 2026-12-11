@@ -1,9 +1,10 @@
-
 package picture;
 
 import picture.my.World;
 import picture.my.Updatable;
 import picture.my.UpdateManager;
+import picture.my.ScreenConverter;
+import picture.my.ScreenConverterSimpleImpl;
 
 import javax.swing.*;
 import java.awt.*;
@@ -31,7 +32,21 @@ public class DrawPanel extends JPanel {
     protected void paintComponent(Graphics gr) {
         super.paintComponent(gr);
 
-        Graphics2D g = (Graphics2D) gr;
-        w.draw(g);
+        if (getWidth() <= 0 || getHeight() <= 0) {
+            return;
+        }
+
+        Graphics2D g = (Graphics2D) gr.create();
+
+        ScreenConverter sc = new ScreenConverterSimpleImpl(
+                getWidth(),
+                getHeight(),
+                800,
+                600
+        );
+
+        w.draw(g, sc);
+
+        g.dispose();
     }
 }
