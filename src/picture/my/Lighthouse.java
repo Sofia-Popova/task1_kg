@@ -10,6 +10,9 @@ public class Lighthouse {
 
     private int width;
     private int height;
+    private int x;
+    private int y;
+    private double scale;
 
     private Color dark = new Color(20, 39, 57);
     private Color red = new Color(190, 43, 52);
@@ -17,9 +20,12 @@ public class Lighthouse {
     private Color yellow = new Color(255, 195, 55);
     private Color yellowLight = new Color(255, 220, 100);
 
-    public Lighthouse(int width, int height) {
+    public Lighthouse(int width, int height, int x, int y, double scale) {
         this.width = width;
         this.height = height;
+        this.x = x;
+        this.y = y;
+        this.scale = scale;
     }
 
     public void draw(Graphics2D g) {
@@ -28,8 +34,9 @@ public class Lighthouse {
 
         g2.scale(width / 800.0, height / 600.0);
 
+        g2.translate(x, y);
         g2.translate(620, 325);
-        g2.scale(0.82, 0.82);
+        g2.scale(scale, scale);
         g2.translate(-620, -325);
 
         drawBase(g2);

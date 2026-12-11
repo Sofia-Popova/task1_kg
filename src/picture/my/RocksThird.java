@@ -9,6 +9,9 @@ public class RocksThird {
 
     private int width;
     private int height;
+    private int x;
+    private int y;
+    private double scale;
 
     private double rockScale = 0.90;
     private double bushScale = 1.0;
@@ -20,9 +23,12 @@ public class RocksThird {
     private Color bushColor = new Color(32, 78, 86);
     private Color bushDark = new Color(25, 62, 72);
 
-    public RocksThird(int width, int height) {
+    public RocksThird(int width, int height, int x, int y, double scale) {
         this.width = width;
         this.height = height;
+        this.x = x;
+        this.y = y;
+        this.scale = scale;
     }
 
     public void draw(Graphics2D g) {
@@ -30,6 +36,8 @@ public class RocksThird {
         Graphics2D g2 = (Graphics2D) g.create();
 
         g2.scale(width / 800.0, height / 600.0);
+        g2.translate(x, y);
+        g2.scale(scale, scale);
 
         drawBush(g2);
         drawRock(g2);
@@ -114,6 +122,7 @@ public class RocksThird {
         top.lineTo(635, 350);
         top.lineTo(590, 385);
         top.lineTo(560, 435);
+
         g2.setColor(topColor);
         g2.fill(top);
 

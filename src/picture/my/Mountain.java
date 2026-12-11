@@ -1,3 +1,4 @@
+
 package picture.my;
 
 import java.awt.Color;
@@ -7,7 +8,7 @@ import java.awt.Polygon;
 public class Mountain {
 
     private double x;
-    private double y;
+    private double baseY;
     private double width;
     private double height;
     private Color lightColor;
@@ -15,11 +16,11 @@ public class Mountain {
     private Color snowLight;
     private Color snowDark;
 
-    public Mountain(double x, double y,
+    public Mountain(double x, double baseY,
                     double width, double height) {
 
         this.x = x;
-        this.y = y;
+        this.baseY = baseY;
         this.width = width;
         this.height = height;
 
@@ -31,19 +32,19 @@ public class Mountain {
 
     public void draw(Graphics2D g) {
 
-        //левая грань
+        double topY = baseY - height;
+
         Polygon lightSide = new Polygon();
 
-        lightSide.addPoint((int)(x - width / 2), (int)(y + height));
-        lightSide.addPoint((int)x, (int)y);
-        lightSide.addPoint((int)x, (int)(y + height));
+        lightSide.addPoint((int)(x - width / 2), (int)baseY);
+        lightSide.addPoint((int)x, (int)topY);
+        lightSide.addPoint((int)x, (int)baseY);
 
-        //правая грань
         Polygon darkSide = new Polygon();
 
-        darkSide.addPoint((int)x, (int)y);
-        darkSide.addPoint((int)(x + width / 2), (int)(y + height));
-        darkSide.addPoint((int)x, (int)(y + height));
+        darkSide.addPoint((int)x, (int)topY);
+        darkSide.addPoint((int)(x + width / 2), (int)baseY);
+        darkSide.addPoint((int)x, (int)baseY);
 
         g.setColor(darkColor);
         g.fillPolygon(lightSide);
@@ -51,26 +52,24 @@ public class Mountain {
         g.setColor(lightColor);
         g.fillPolygon(darkSide);
 
-        // Левая часть снежной вершины
         Polygon snowLeft = new Polygon();
 
-        snowLeft.addPoint((int)x, (int)y);
-        snowLeft.addPoint((int)(x - width * 0.21), (int)(y + height * 0.42));
-        snowLeft.addPoint((int)(x - width * 0.12), (int)(y + height * 0.34));
-        snowLeft.addPoint((int)(x - width * 0.08), (int)(y + height * 0.42));
-        snowLeft.addPoint((int)x, (int)(y + height * 0.28));
+        snowLeft.addPoint((int)x, (int)topY);
+        snowLeft.addPoint((int)(x - width * 0.21), (int)(topY + height * 0.42));
+        snowLeft.addPoint((int)(x - width * 0.12), (int)(topY + height * 0.34));
+        snowLeft.addPoint((int)(x - width * 0.08), (int)(topY + height * 0.42));
+        snowLeft.addPoint((int)x, (int)(topY + height * 0.28));
 
         g.setColor(snowLight);
         g.fillPolygon(snowLeft);
 
-        // Правая часть снежной вершины
         Polygon snowRight = new Polygon();
 
-        snowRight.addPoint((int)x, (int)y);
-        snowRight.addPoint((int)(x + width * 0.21), (int)(y + height * 0.42));
-        snowRight.addPoint((int)(x + width * 0.12), (int)(y + height * 0.34));
-        snowRight.addPoint((int)(x + width * 0.08), (int)(y + height * 0.42));
-        snowRight.addPoint((int)x, (int)(y + height * 0.28));
+        snowRight.addPoint((int)x, (int)topY);
+        snowRight.addPoint((int)(x + width * 0.21), (int)(topY + height * 0.42));
+        snowRight.addPoint((int)(x + width * 0.12), (int)(topY + height * 0.34));
+        snowRight.addPoint((int)(x + width * 0.08), (int)(topY + height * 0.42));
+        snowRight.addPoint((int)x, (int)(topY + height * 0.28));
 
         g.setColor(snowDark);
         g.fillPolygon(snowRight);

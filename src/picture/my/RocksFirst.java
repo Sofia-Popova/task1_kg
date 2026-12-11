@@ -9,6 +9,9 @@ public class RocksFirst {
 
     private int width;
     private int height;
+    private int x;
+    private int y;
+    private double scale;
 
     private double bigRockScale = 0.55;
     private double smallRockScale = 0.65;
@@ -18,9 +21,12 @@ public class RocksFirst {
     private Color rightColor = new Color(41, 61, 80);
     private Color foamColor = new Color(240, 244, 243);
 
-    public RocksFirst(int width, int height) {
+    public RocksFirst(int width, int height, int x, int y, double scale) {
         this.width = width;
         this.height = height;
+        this.x = x;
+        this.y = y;
+        this.scale = scale;
     }
 
     public void draw(Graphics2D g) {
@@ -28,6 +34,8 @@ public class RocksFirst {
         Graphics2D g2 = (Graphics2D) g.create();
 
         g2.scale(width / 800.0, height / 600.0);
+        g2.translate(x, y);
+        g2.scale(scale, scale);
 
         drawBigRock(g2);
         drawSmallRock(g2);

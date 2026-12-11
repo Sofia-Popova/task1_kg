@@ -1,17 +1,28 @@
+
 package picture.my;
+
 import java.awt.*;
 
 public class sky {
 
-    public void draw(Graphics2D g, int width){
+    private int height;
+    private Color topColor;
+    private Color bottomColor;
 
-        int hor = 310;
-        GradientPaint gr = new GradientPaint (
-                0,0, new Color(35,65,110),
-                0,340, new Color(234, 102, 75)
-        );
-        g.setPaint(gr);
-        g.fillRect(0,0,width, hor); //закраска
+    public sky(int height, Color topColor, Color bottomColor) {
+        this.height = height;
+        this.topColor = topColor;
+        this.bottomColor = bottomColor;
     }
 
+    public void draw(Graphics2D g, int width) {
+
+        GradientPaint gr = new GradientPaint(
+                0, 0, topColor,
+                0, 340, bottomColor
+        );
+
+        g.setPaint(gr);
+        g.fillRect(0, 0, width, height);
+    }
 }

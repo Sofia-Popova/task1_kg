@@ -1,11 +1,14 @@
+
 package picture.my;
 
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.List;
+import java.awt.Color;
 
-public class World {
+public class World implements Updatable {
+
     private int width;
     private int height;
 
@@ -16,6 +19,7 @@ public class World {
     public int getHeight() {
         return height;
     }
+
     private Mountain mountain1;
     private Mountain mountain2;
     private Mountain mountain3;
@@ -32,54 +36,84 @@ public class World {
     private Bird bird3;
     private List<Cloud> clouds = new ArrayList<>();
     private static final Random rnd = new Random();
+    private sky sky;
+
     private void generateClouds(int n, int left,
                                 int top, int right,
-                                int bottom){
+                                int bottom) {
         double dx = (right - left) / (n + 1.0);
-        for (int i = 0; i < n; i++){
+
+        for (int i = 0; i < n; i++) {
             double x = left + dx * (i + 1);
-            x+= (rnd.nextDouble() * 2 - 1) * dx/4;
+            x += (rnd.nextDouble() * 2 - 1) * dx / 4;
+
             double y = top + rnd.nextDouble() * (bottom - top);
-            int horSize = (int)(dx / 3);
+
+            int horSize = (int) (dx / 3);
             int verSize = horSize / 3;
+
             clouds.add(new Cloud(x, y, horSize, verSize));
         }
     }
 
-
-    public World(int width, int height){
+    public World(int width, int height) {
         this.width = width;
         this.height = height;
+
+        sky = new sky(310, new Color(35, 65, 110), new Color(234, 102, 75));
+
         generateClouds(3, 0, 30, width, 200);
 
         bird1 = new Bird(440, 145, 20);
         bird2 = new Bird(500, 130, 30);
         bird3 = new Bird(550, 160, 14);
-        mountain1 = new Mountain(350, 220, 150, 100);
-        mountain2 = new Mountain(200, 180, 300, 140);
-        mountain3 = new Mountain(20, 130, 300, 190);
+
+        mountain1 = new Mountain(350, 320, 150, 100 + rnd.nextInt(61));
+        mountain2 = new Mountain(200, 320, 300, 140 + rnd.nextInt(81));
+        mountain3 = new Mountain(20, 320, 300, 160 + rnd.nextInt(81));
+
         sea = new Sea(width, height, 350);
-        sun = new Sun();
+        sun = new Sun(450, 220, 110);
         boat = new boat(100, 400, 1.3);
-        rocksFirst = new RocksFirst(width, height);
-        rocksSecond = new RocksSecond(width, height);
-        rocksThird = new RocksThird(width, height);
-        lighthouse = new Lighthouse(width, height);
-        sunReflection = new SunReflection(width, height);
 
+        rocksFirst = new RocksFirst(width, height, 0, 0, 1.0);
+        rocksSecond = new RocksSecond(width, height, 0, 0, 1.0);
+        rocksThird = new RocksThird(width, height, 0, 0, 1.0);
+        lighthouse = new Lighthouse(width, height, 0, 0, 0.82);
+        sunReflection = new SunReflection(width, height, 0, 0, 1.0);
     }
-    private sky sky = new sky();
 
+    @Override
+    public void update(double dt) {
+        List<Cloud> toRemove = new ArrayList<>();
 
-    public void draw(Graphics2D g){
+        for (Cloud cloud : clouds) {
+            cloud.update(dt);
+
+            if (cloud.isOutsideLeft()) {
+                toRemove.add(cloud);
+            }
+        }
+
+        clouds.removeAll(toRemove);
+
+        for (int i = 0; i < toRemove.size(); i++) {
+            generateClouds(1, width, 30, width + width / 2, 200);
+        }
+    }
+
+    public void draw(Graphics2D g) {
         sky.draw(g, width);
         sun.draw(g);
+
         for (Cloud cloud : clouds) {
             cloud.draw(g);
         }
+
         bird1.draw(g);
         bird2.draw(g);
         bird3.draw(g);
+
         sea.drawHorizon(g);
         mountain1.draw(g);
         mountain2.draw(g);
@@ -91,6 +125,5 @@ public class World {
         boat.draw(g);
         rocksFirst.draw(g);
         rocksSecond.draw(g);
-
     }
 }
