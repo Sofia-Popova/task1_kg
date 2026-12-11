@@ -24,6 +24,8 @@ public class World {
     private RocksFirst rocksFirst;
     private RocksSecond rocksSecond;
     private RocksThird rocksThird;
+    private Lighthouse lighthouse;
+    private SunReflection sunReflection;
     private boat boat;
     private Bird bird1;
     private Bird bird2;
@@ -62,6 +64,8 @@ public class World {
         rocksFirst = new RocksFirst(width, height);
         rocksSecond = new RocksSecond(width, height);
         rocksThird = new RocksThird(width, height);
+        lighthouse = new Lighthouse(width, height);
+        sunReflection = new SunReflection(width, height);
 
     }
     private sky sky = new sky();
@@ -81,7 +85,9 @@ public class World {
         mountain2.draw(g);
         mountain3.draw(g);
         sea.draw(g);
+        sunReflection.draw(g);
         rocksThird.draw(g);
+        lighthouse.draw(g);
         boat.draw(g);
         rocksFirst.draw(g);
         rocksSecond.draw(g);
