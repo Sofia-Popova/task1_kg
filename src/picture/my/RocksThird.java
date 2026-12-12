@@ -1,4 +1,3 @@
-
 package picture.my;
 
 import java.awt.Color;
